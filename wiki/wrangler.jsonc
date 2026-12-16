@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "wiki-mini-apps-stake-docs",
+  "name": "wiki-xray-mini-app-stake-docs",
   "compatibility_date": "2026-11-11",
   "workers_dev": false,
   "assets": {

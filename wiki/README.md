@@ -15,6 +15,6 @@ npm run build --workspaces=false
 npm run deploy --workspaces=false
 ```
 
-Development and preview use port 10016. The `wiki-mini-apps-stake-docs` Worker serves `build/mini-apps/stake`
+Development and preview use port 10016. The `wiki-xray-mini-app-stake-docs` Worker serves `build/mini-apps/stake`
 through its exact path and wildcard route. Rspress builds with base `/mini-apps/stake/`; Wrangler uploads
 `build/` so requests keep that prefix. The build does not deploy.
