@@ -10,11 +10,11 @@
   },
   "routes": [
     {
-      "pattern": "wiki.xraynetwork.io/mini-apps/stake",
+      "pattern": "wiki.xraynetwork.io/mini-apps/xray-stake",
       "zone_name": "xraynetwork.io"
     },
     {
-      "pattern": "wiki.xraynetwork.io/mini-apps/stake/*",
+      "pattern": "wiki.xraynetwork.io/mini-apps/xray-stake/*",
       "zone_name": "xraynetwork.io"
     }
   ]

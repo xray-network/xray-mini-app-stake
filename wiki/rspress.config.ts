@@ -2,8 +2,8 @@ import { defineConfig } from "@rspress/core"
 
 export default defineConfig({
   root: "src/pages",
-  outDir: "build/mini-apps/stake",
-  base: "/mini-apps/stake/",
+  outDir: "build/mini-apps/xray-stake",
+  base: "/mini-apps/xray-stake/",
   siteOrigin: "https://wiki.xraynetwork.io",
   icon: "/xray-x.svg",
   themeDir: "src/theme",
@@ -16,10 +16,10 @@ export default defineConfig({
   // The share image is the brand's card (1200 x 630); the home-screen icon is the orange X on black.
   head: [
     ["meta", { property: "og:type", content: "website" }],
-    ["meta", { property: "og:image", content: "https://wiki.xraynetwork.io/mini-apps/stake/og.png" }],
+    ["meta", { property: "og:image", content: "https://wiki.xraynetwork.io/mini-apps/xray-stake/og.png" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/mini-apps/stake/og.png" }],
-    ["link", { rel: "apple-touch-icon", href: "/mini-apps/stake/xray-icon-180.png" }],
+    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/mini-apps/xray-stake/og.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/mini-apps/xray-stake/xray-icon-180.png" }],
   ],
   route: { cleanUrls: true },
   themeConfig: {
