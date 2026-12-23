@@ -146,96 +146,115 @@ export const lightTheme: Partial<ThemeConfig> = {
   }),
 }
 
+const darkColors = {
+  white: "#ffffff",
+  gray300: "#d4d4d4",
+  gray400: "#a3a3a3",
+  gray500: "#808080",
+  gray600: "#585858",
+  gray700: "#404040",
+  gray800: "#262626",
+  gray900: "#191919",
+  gray950: "#0f0f0f",
+}
+
 export const darkTheme: Partial<ThemeConfig> = {
   algorithm: theme.darkAlgorithm,
   token: merge({}, restTheme.token, {
     colorPrimary: colors.blue500dark,
     colorInfo: colors.blue500dark,
     colorFillAlter: colors.black,
-    colorText: colors.white,
-    colorBorder: colors.gray700,
+    colorBgBase: colors.black,
+    colorBgLayout: colors.black,
+    colorBgContainer: darkColors.gray950,
+    colorBgElevated: darkColors.gray900,
+    colorTextHeading: darkColors.white,
+    colorText: darkColors.gray300,
+    colorTextSecondary: darkColors.gray400,
+    colorBorderSecondary: darkColors.gray800,
+    colorBorder: darkColors.gray800,
   }),
   components: merge({}, restTheme.components, {
     Button: {
-      colorFill: colors.gray800,
-      colorFillSecondary: colors.gray800,
-      colorFillTertiary: colors.gray900,
+      colorFill: darkColors.gray800,
+      colorFillSecondary: darkColors.gray800,
+      colorFillTertiary: darkColors.gray900,
       defaultBg: colors.black,
       defaultHoverBg: colors.black,
-      defaultBorderColor: colors.gray700,
-      borderColorDisabled: colors.gray900,
-      colorBgContainerDisabled: colors.gray900,
+      defaultBorderColor: darkColors.gray800,
+      borderColorDisabled: darkColors.gray900,
+      colorBgContainerDisabled: darkColors.gray900,
     },
     Tabs: {
-      itemActiveColor: colors.white,
-      itemSelectedColor: colors.white,
-      inkBarColor: colors.white,
-      itemHoverColor: colors.gray300,
+      itemActiveColor: darkColors.white,
+      itemSelectedColor: darkColors.white,
+      inkBarColor: darkColors.white,
+      itemHoverColor: darkColors.gray300,
     },
     Tag: {
       defaultBg: "transparent",
     },
     Input: {
       colorBgContainer: "transparent",
-      colorBgContainerDisabled: colors.gray900,
-      colorTextDisabled: colors.gray500,
+      colorBgContainerDisabled: darkColors.gray900,
+      colorTextDisabled: darkColors.gray500,
     },
     InputNumber: {
       colorBgContainer: "transparent",
-      colorBgContainerDisabled: colors.gray900,
-      colorTextDisabled: colors.gray500,
+      colorBgContainerDisabled: darkColors.gray900,
+      colorTextDisabled: darkColors.gray500,
     },
     Modal: {
-      contentBg: colors.black,
+      contentBg: darkColors.gray900,
       colorBgMask: "rgba(19, 19, 24, .8)",
       boxShadow: colors.darkPopupShadow,
     },
     Message: {
-      contentBg: colors.gray800,
+      contentBg: darkColors.gray900,
     },
     Notification: {
-      colorBgElevated: colors.gray800,
+      colorBgElevated: darkColors.gray900,
     },
     Select: {
       colorBgContainer: "transparent",
-      colorBgContainerDisabled: colors.gray900,
-      colorTextDisabled: colors.gray500,
+      colorBgContainerDisabled: darkColors.gray900,
+      colorTextDisabled: darkColors.gray500,
       selectorBg: "transparent",
-      colorBgElevated: colors.gray800,
+      colorBgElevated: darkColors.gray900,
       boxShadow: colors.darkPopupShadow,
     },
     Dropdown: {
-      colorBgElevated: colors.gray800,
+      colorBgElevated: darkColors.gray900,
       boxShadow: colors.darkPopupShadow,
     },
     Popover: {
-      colorBgElevated: colors.gray800,
+      colorBgElevated: darkColors.gray900,
       boxShadow: colors.darkPopupShadow,
     },
     Tooltip: {
       colorTextLightSolid: colors.black,
-      colorBgSpotlight: colors.white,
+      colorBgSpotlight: darkColors.white,
       boxShadow: colors.darkPopupShadow,
     },
     Radio: {
       colorBgContainer: "transparent",
-      colorBgContainerDisabled: colors.gray900,
-      colorTextDisabled: colors.gray500,
+      colorBgContainerDisabled: darkColors.gray900,
+      colorTextDisabled: darkColors.gray500,
     },
     Checkbox: {
       colorBgContainer: "transparent",
-      colorBgContainerDisabled: colors.gray900,
-      colorTextDisabled: colors.gray500,
+      colorBgContainerDisabled: darkColors.gray900,
+      colorTextDisabled: darkColors.gray500,
     },
     Skeleton: {
-      gradientFromColor: colors.gray950,
-      gradientToColor: colors.gray800,
+      gradientFromColor: darkColors.gray950,
+      gradientToColor: darkColors.gray800,
     },
     Table: {
-      borderColor: colors.gray800,
-      rowHoverBg: colors.gray900,
-      headerSortHoverBg: colors.gray800,
-      headerSortActiveBg: colors.gray800,
+      borderColor: darkColors.gray800,
+      rowHoverBg: darkColors.gray900,
+      headerSortHoverBg: darkColors.gray800,
+      headerSortActiveBg: darkColors.gray800,
       headerBg: "transparent",
       bodySortBg: "transparent",
       colorBgContainer: "transparent",
@@ -244,14 +263,14 @@ export const darkTheme: Partial<ThemeConfig> = {
       colorBgContainer: "transparent",
     },
     Pagination: {
-      itemBg: colors.gray800,
-      colorBgTextHover: colors.gray600,
+      itemBg: darkColors.gray800,
+      colorBgTextHover: darkColors.gray600,
     },
     Collapse: {
       colorBgContainer: "transparent",
     },
     Drawer: {
-      colorBgElevated: colors.black,
+      colorBgElevated: darkColors.gray900,
       colorBgMask: "rgba(10, 10, 12, .6)",
       boxShadowDrawerLeft: "none",
       boxShadowDrawerRight: "none",
@@ -277,7 +296,7 @@ const Theme = ({ children }: { children: React.ReactNode }) => {
       setAntdTheme(antdTheme)
       html.setAttribute("data-disable-transitions", "true")
       html.setAttribute("data-theme", theme)
-      html.querySelector("meta[name='theme-color']")?.setAttribute("content", theme === "light" ? "#ffffff" : "#131318")
+      html.querySelector("meta[name='theme-color']")?.setAttribute("content", theme === "light" ? "#ffffff" : colors.black)
       setTimeout(() => {
         html.removeAttribute("data-disable-transitions")
       }, 500)

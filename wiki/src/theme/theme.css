@@ -1437,6 +1437,13 @@ html .rp-doc .rp-codeblock__content--wrap-code code {
 /* The active search result uses the same fill as the primary button. */
 html .rp-suggest-item--current .rp-suggest-item__link { background-color: var(--xr-action); }
 
+html:root:is(.rp-dark, .dark) .rp-suggest-item--current :is(
+  .rp-suggest-item__link, .rp-suggest-item__icon, .rp-suggest-item__statement,
+  .rp-suggest-item__mark, .rp-suggest-item__title
+) {
+  color: var(--xr-on-action);
+}
+
 /* Middle widths: the sidebar lies over the second bar, so it needs a solid background. */
 @media (min-width: 769px) and (max-width: 1279px) {
   html .rp-doc-layout__sidebar {
@@ -1510,8 +1517,8 @@ html .rp-sidebar-menu {
   padding-right: 5px;
 }
 
-/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color (white in light theme, black in
-   dark): two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
+/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color.
+   Two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
    is more to scroll that way: hidden by default, and the scroll timeline (active only while the list overflows)
    fades it in. So a short list that fits shows none, and browsers without scroll-driven animations show none.
    Under pinned titles (z-index 2). */
@@ -1713,4 +1720,20 @@ html .rp-doc-layout__doc-container:has(.wiki-page-arrows) .rp-doc > h1:first-chi
 /* Not on pages with a hero instead of a title. */
 html .rp-doc-layout__doc-container:has(.spectre-home) .wiki-page-arrows {
   display: none;
+}
+
+/* Keep the page in one snapshot and reveal the new theme above the previous one in both directions. */
+html:root::view-transition-old(root),
+html:root::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html:root::view-transition-old(root) {
+  z-index: 1;
+}
+html:root::view-transition-new(root) {
+  z-index: 9999;
+}
+html.rp-appearance-transition .rspress-doc {
+  view-transition-name: none !important;
 }

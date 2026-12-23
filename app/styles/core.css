@@ -69,6 +69,10 @@ code {
     scrollbar-color: var(--color-gray-900) transparent;
   }
 
-  color: var(--color-white);
+  color: var(--color-gray-300);
   background: var(--color-black);
+
+  :where(h1, h2, h3, h4, h5, h6, strong) {
+    color: var(--color-white);
+  }
 }
