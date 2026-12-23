@@ -2,8 +2,7 @@
 
 Public URL: https://wiki.xraynetwork.io/mini-apps/xray-stake/
 
-This independent Rspress app uses the SPECTRE docs structure, theme, and animated hero.
-Only the hero placeholder is published. Existing reference source, where present, is retained outside the published routes.
+This independent Rspress site serves the project documentation from `src/pages/`.
 
 Run commands from this directory, independently of the product workspace:
 

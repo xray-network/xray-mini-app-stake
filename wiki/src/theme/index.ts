@@ -26,6 +26,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) =>
 )
 Link.displayName = "Link"
 
+export { Sidebar } from "./Sidebar"
 export * from "@rspress/core/theme-original"
 
 // The theme switch's sun and moon (Rspress's SwitchAppearance takes IconSun and IconMoon from this theme): the
