@@ -192,7 +192,7 @@ html .rp-nav__title__link:hover {
 html .rp-nav__title__logo {
   --wiki-logo-h: 23px;
   position: relative;
-  top: -3px; /* the bar centers the whole image, ray tip included; this centers the letters on the bar's text (Back to XRAY/Wiki) */
+  top: -3px; /* the bar centers the whole image, ray tip included; this centers the letters on the bar's text */
   display: flex;
   align-items: baseline; /* the image (tallest, unmoved) offers its bottom edge as the baseline; the name sits on it */
   margin-right: 0;
@@ -228,7 +228,7 @@ html .rp-doc a.rp-link[target="_blank"]:not(:where(.rp-header-anchor, .rp-not-do
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 19 14-14M6 5h13v13'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Reuse the Back to XRAY/Wiki arrow, rotated to mark external destinations. */
+/* Rotate the arrow to mark external destinations. */
 html .rp-nav-menu a[target="_blank"]::after,
 html .rp-sidebar-item.rp-link[target="_blank"]::after,
 html .rp-nav-screen-menu-item.rp-link[target="_blank"] .rp-nav-screen-menu-item__left::after {
@@ -257,7 +257,7 @@ html .rp-doc-layout__sidebar {
   background: var(--spectre-sidebar-bg);
 }
 
-html .wiki-sidebar-filter {
+html :is(.wiki-sidebar-back, .wiki-sidebar-filter) {
   display: flex;
   flex: none;
   align-items: center;
@@ -271,15 +271,27 @@ html .wiki-sidebar-filter {
   color: var(--xr-fg-muted);
 }
 
-html:root:is(.rp-dark, .dark) .wiki-sidebar-filter {
+html:root:is(.rp-dark, .dark) :is(.wiki-sidebar-back, .wiki-sidebar-filter) {
   background: color-mix(in srgb, var(--xr-chip) 50%, var(--wiki-sidebar-surface));
+}
+
+html .wiki-sidebar-back {
+  margin-bottom: 8px;
+  color: var(--xr-fg);
+  font: 600 13px/1 var(--xr-font-sans);
+  text-decoration: none;
+}
+
+html .wiki-sidebar-back:is(:hover, :focus-visible) {
+  color: var(--xr-link);
+  border-color: var(--xr-link);
 }
 
 html .wiki-sidebar-filter:focus-within {
   border-color: var(--xr-link);
 }
 
-html .wiki-sidebar-filter svg {
+html :is(.wiki-sidebar-back, .wiki-sidebar-filter) svg {
   flex: none;
   width: 16px;
   height: 16px;
@@ -1635,14 +1647,10 @@ html body {
   min-width: 0;
 }
 
-/* The top bar's left side never gives way: the logo and "Back to XRAY/Wiki" keep their width and stay on one line, and
+/* The top bar's left side never gives way: the logo and its title keep their width and stay on one line, and
    the links on the right go first (below 1000px). */
 html .rp-nav__left {
   flex: none;
-}
-
-html .rp-nav-menu--left .rp-nav-menu__item__container {
-  white-space: nowrap;
 }
 
 /* Previous / next arrows on the right of the page title (PageArrows). The title keeps clear of them. */
