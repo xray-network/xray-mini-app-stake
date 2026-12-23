@@ -56,7 +56,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           name="viewport"
           content="width=device-width,viewport-fit=cover,initial-scale=1,shrink-to-fit=no,maximum-scale=1,user-scalable=0"
         />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#151414" />
         <title>XRAY/Stake</title>
         <Meta />
         <Links />
@@ -79,7 +79,7 @@ export function HydrateFallback() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#000",
+        background: "#151414",
       }}
     >
       <svg

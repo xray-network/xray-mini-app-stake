@@ -5,8 +5,8 @@
   "name": "XRAY/Stake",
   "short_name": "XRAY/Stake",
   "start_url": "/",
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#151414",
+  "background_color": "#151414",
   "icons": [
     {
       "src": "favicon.png",

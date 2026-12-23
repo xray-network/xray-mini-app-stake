@@ -8,23 +8,23 @@ import merge from "lodash/merge"
 import EscapeAntd from "@/utils/escapeAntd"
 
 export const colors = {
-  white: "#F6F7F2",
-  black: "#000000",
+  white: "#ffffff",
+  black: "#1d1d1d",
   blue500: "#1940ed",
   blue500dark: "#5e69ff",
   orange500: "#f97316",
   red500: "#ef4444",
   green500: "#15e4a3",
-  gray100: "#f3f4f6",
-  gray200: "#e5e7eb",
-  gray300: "#d1d5db",
-  gray400: "#9ca3af",
-  gray500: "#6e758d",
-  gray600: "#55556d",
-  gray700: "#374151",
-  gray800: "#1f2937",
-  gray900: "#1e2232",
-  gray950: "#0e0e18",
+  gray100: "#f3f2f2",
+  gray200: "#e7e6e6",
+  gray300: "#d7d6d5",
+  gray400: "#a5a4a4",
+  gray500: "#727170",
+  gray600: "#585757",
+  gray700: "#403f3f",
+  gray800: "#2a2929",
+  gray900: "#232222",
+  gray950: "#1d1d1d",
   whitePopupShadow: "0 6px 30px 0 rgba(0,0,0,.03), 0 3px 6px -4px rgba(0,0,0,.03), 0 9px 28px 8px rgba(0,0,0,.03)",
   darkPopupShadow: "0 0 60px 0 rgba(60, 60, 70, .5)",
 }
@@ -147,15 +147,16 @@ export const lightTheme: Partial<ThemeConfig> = {
 }
 
 const darkColors = {
-  white: "#ffffff",
-  gray300: "#d4d4d4",
-  gray400: "#a3a3a3",
-  gray500: "#808080",
-  gray600: "#585858",
-  gray700: "#404040",
-  gray800: "#262626",
-  gray900: "#191919",
-  gray950: "#0f0f0f",
+  black: "#151414",
+  white: "#faf9f9",
+  gray300: "#cecccc",
+  gray400: "#aeacac",
+  gray500: "#797777",
+  gray600: "#585757",
+  gray700: "#424040",
+  gray800: "#312f2f",
+  gray900: "#1b1919",
+  gray950: "#141212",
 }
 
 export const darkTheme: Partial<ThemeConfig> = {
@@ -163,9 +164,9 @@ export const darkTheme: Partial<ThemeConfig> = {
   token: merge({}, restTheme.token, {
     colorPrimary: colors.blue500dark,
     colorInfo: colors.blue500dark,
-    colorFillAlter: colors.black,
-    colorBgBase: colors.black,
-    colorBgLayout: colors.black,
+    colorFillAlter: darkColors.black,
+    colorBgBase: darkColors.black,
+    colorBgLayout: darkColors.black,
     colorBgContainer: darkColors.gray950,
     colorBgElevated: darkColors.gray900,
     colorTextHeading: darkColors.white,
@@ -179,8 +180,8 @@ export const darkTheme: Partial<ThemeConfig> = {
       colorFill: darkColors.gray800,
       colorFillSecondary: darkColors.gray800,
       colorFillTertiary: darkColors.gray900,
-      defaultBg: colors.black,
-      defaultHoverBg: colors.black,
+      defaultBg: darkColors.black,
+      defaultHoverBg: darkColors.black,
       defaultBorderColor: darkColors.gray800,
       borderColorDisabled: darkColors.gray900,
       colorBgContainerDisabled: darkColors.gray900,
@@ -232,7 +233,7 @@ export const darkTheme: Partial<ThemeConfig> = {
       boxShadow: colors.darkPopupShadow,
     },
     Tooltip: {
-      colorTextLightSolid: colors.black,
+      colorTextLightSolid: darkColors.black,
       colorBgSpotlight: darkColors.white,
       boxShadow: colors.darkPopupShadow,
     },
@@ -296,7 +297,7 @@ const Theme = ({ children }: { children: React.ReactNode }) => {
       setAntdTheme(antdTheme)
       html.setAttribute("data-disable-transitions", "true")
       html.setAttribute("data-theme", theme)
-      html.querySelector("meta[name='theme-color']")?.setAttribute("content", theme === "light" ? "#ffffff" : colors.black)
+      html.querySelector("meta[name='theme-color']")?.setAttribute("content", theme === "light" ? "#ffffff" : darkColors.black)
       setTimeout(() => {
         html.removeAttribute("data-disable-transitions")
       }, 500)
